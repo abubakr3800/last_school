@@ -50,8 +50,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -142,8 +142,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -231,8 +231,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -330,8 +330,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -420,8 +420,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -509,8 +509,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -611,8 +611,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -700,8 +700,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",
@@ -790,8 +790,8 @@
             },
             "Flicker": {
               "range": {
-                "min": 0,
-                "max": 0.5,
+                "min": 1,
+                "max": 8,
                 "unit": "%"
               },
               "reason": "No visible flicker.",

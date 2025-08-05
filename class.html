@@ -21,7 +21,7 @@
         // document.onselectstart = new Function("return false;");
     </script>
 
-            <style>
+    <style>
         .text-muted{
             color: #aaa !important;
         }
@@ -87,6 +87,7 @@
             height: auto;
         }
     </style>
+    
     <title>SChools - Classroom Simulator</title>
 </head>
 
@@ -168,122 +169,153 @@
 
         <!-- Simulator Hero -->
         <div class="row mt-4">
-            <div class="col-12 position-relative">
-                <img src="assets/ChatGPT Image Aug 3, 2025, 11_32_14 PM.png" alt="Classroom Background" class="img-fluid w-100" style="max-height: 400px; object-fit: cover;">
-                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            <div class="col-12 position-relative" id="simulatorHero">
+                <div class="appendImage" id="appendImage">
+                    <div class="position-relative">
+                        <canvas id="lightingCanvas" class="lighting-canvas"></canvas>
+                        <!-- <div class="position-absolute top-0 end-0 p-2">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-sm btn-outline-light" onclick="cycleToPreviousImage()" title="Previous Image">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-light" onclick="cycleToNextImage()" title="Next Image">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div> -->
+                        <!-- <div class="position-absolute bottom-0 start-0 p-2">
+                            <small class="text-light bg-dark bg-opacity-75 px-2 py-1 rounded">
+                                <i class="fas fa-image me-1"></i>
+                                <span id="imageCounter">Image 1</span>
+                            </small>
+                        </div> -->
+                    </div>
+                </div>
+                <!-- <img src="assets/ChatGPT Image Aug 3, 2025, 11_32_14 PM.png" alt="Classroom Background" class="img-fluid w-100" style="max-height: 400px; object-fit: cover;"> -->
+                <!-- <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div> -->
             </div>
         </div>
 
         <!-- Controls Section -->
         <div class="row justify-content-center mt-4">
-            <div class="col-lg-8 col-md-10 col-12">
+            <div class="col-lg-12 col-md-10 col-12">
                 <div class="card bg-secondary text-white bg-opacity-25 border-0 rounded-4 p-4">
                     <div class="card-body">
                         <h3 class="text-center text-danger mb-4">Lighting Controls</h3>
                         
                         <div class="row g-4">
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="cctSlider" class="form-label">
-                                        CCT (K): <span id="cctValue" class="text-warning">6500</span>
-                                        <small class="text-muted d-block" id="cctRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="cctSlider" class="form-range" min="1000" max="10000" value="6500" step="100">
+
+                            <div class="col-6">
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="cctSlider" class="form-label">
+                                            CCT (K): <span id="cctValue" class="text-warning">6500</span>
+                                            <small class="text-muted d-block" id="cctRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="cctSlider" class="form-range" min="1000" max="10000" value="6500" step="100">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="criSlider" class="form-label">
+                                            CRI: <span id="criValue" class="text-warning">80</span>
+                                            <small class="text-muted d-block" id="criRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="criSlider" class="form-range" min="0" max="100" value="80" step="1">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="flickerSlider" class="form-label">
+                                            Flicker (HZ): <span id="flickerValue" class="text-warning">90</span>
+                                            <small class="text-muted d-block" id="flickerRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="flickerSlider" class="form-range" min="0" max="100" value="1" step="0.5">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="glareSlider" class="form-label">
+                                            Glare (UGR): <span id="glareValue" class="text-warning">6</span>
+                                            <small class="text-muted d-block" id="glareRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="glareSlider" class="form-range" min="1" max="28" value="6" step="1">
+                                    </div>
+                                </div>
+                                
+                                <!-- <div class="col-12">
+                                    <div class="controller">
+                                        <label for="uniformitySlider" class="form-label">
+                                            Uniformity: <span id="uniformityValue" class="text-warning">0.7</span>
+                                            <small class="text-muted d-block" id="uniformityRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="uniformitySlider" class="form-range" min="0" max="1" value="0.7" step="0.1">
+                                    </div>
+                                </div> -->
+                                
+                                <!-- <div class="col-12">
+                                    <div class="controller">
+                                        <label for="melanopicSlider" class="form-label">
+                                            Melanopic EDI: <span id="melanopicValue" class="text-warning">200</span>
+                                            <small class="text-muted d-block" id="melanopicRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="melanopicSlider" class="form-range" min="0" max="500" value="200" step="10">
+                                    </div>
+                                </div> -->
+                                
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="verticalSlider" class="form-label">
+                                            Vertical Illuminance (lux): <span id="verticalValue" class="text-warning">300</span>
+                                            <small class="text-muted d-block" id="verticalRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="verticalSlider" class="form-range" min="0" max="1000" value="300" step="10">
+                                    </div>
+                                </div>
+                                
+                                <!-- <div class="col-12">
+                                    <div class="controller">
+                                        <label for="exposureSlider" class="form-label">
+                                            Exposure Duration (hours): <span id="exposureValue" class="text-warning">8</span>
+                                            <small class="text-muted d-block" id="exposureRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="exposureSlider" class="form-range" min="1" max="24" value="8" step="1">
+                                    </div>
+                                </div> -->
+                                
+                                <div class="col-12">
+                                    <div class="controller">
+                                        <label for="luxSlider" class="form-label">
+                                            Lux: <span id="luxValue" class="text-warning">500</span>
+                                            <small class="text-muted d-block" id="luxRange">Range: Loading...</small>
+                                        </label>
+                                        <input type="range" id="luxSlider" class="form-range" min="0" max="1000" value="500" step="10">
+                                    </div>
                                 </div>
                             </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="criSlider" class="form-label">
-                                        CRI: <span id="criValue" class="text-warning">80</span>
-                                        <small class="text-muted d-block" id="criRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="criSlider" class="form-range" min="0" max="100" value="80" step="1">
+
+                            <div class="col-6">
+                                <div class="row g-4" id="recommendationCards">
+                                    <!-- Recommendation cards will be dynamically generated here -->
                                 </div>
                             </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="flickerSlider" class="form-label">
-                                        Flicker (%): <span id="flickerValue" class="text-warning">90</span>
-                                        <small class="text-muted d-block" id="flickerRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="flickerSlider" class="form-range" min="0" max="100" value="1" step="0.5">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="glareSlider" class="form-label">
-                                        Glare (UGR): <span id="glareValue" class="text-warning">6</span>
-                                        <small class="text-muted d-block" id="glareRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="glareSlider" class="form-range" min="1" max="28" value="6" step="1">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="uniformitySlider" class="form-label">
-                                        Uniformity: <span id="uniformityValue" class="text-warning">0.7</span>
-                                        <small class="text-muted d-block" id="uniformityRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="uniformitySlider" class="form-range" min="0" max="1" value="0.7" step="0.1">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="melanopicSlider" class="form-label">
-                                        Melanopic EDI: <span id="melanopicValue" class="text-warning">200</span>
-                                        <small class="text-muted d-block" id="melanopicRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="melanopicSlider" class="form-range" min="0" max="500" value="200" step="10">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="verticalSlider" class="form-label">
-                                        Vertical Illuminance (lux): <span id="verticalValue" class="text-warning">300</span>
-                                        <small class="text-muted d-block" id="verticalRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="verticalSlider" class="form-range" min="0" max="1000" value="300" step="10">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="exposureSlider" class="form-label">
-                                        Exposure Duration (hours): <span id="exposureValue" class="text-warning">8</span>
-                                        <small class="text-muted d-block" id="exposureRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="exposureSlider" class="form-range" min="1" max="24" value="8" step="1">
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="controller">
-                                    <label for="luxSlider" class="form-label">
-                                        Lux: <span id="luxValue" class="text-warning">500</span>
-                                        <small class="text-muted d-block" id="luxRange">Range: Loading...</small>
-                                    </label>
-                                    <input type="range" id="luxSlider" class="form-range" min="0" max="1000" value="500" step="10">
-                                </div>
-                            </div>
+
                         </div>
 
-                        <div class="text-center mt-4">
+                        <!-- <div class="text-center mt-4">
                             <button type="button" class="btn btn-danger btn-lg px-5" onclick="compareValues()">
                                 Compare with Recommendations
                             </button>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
 
             <div class="col-lg-4 col-md-12 col-12">
-                <div class="appendImage" id="appendImage">
+                <!-- <div class="appendImage" id="appendImage">
                     <div class="position-relative">
                         <canvas id="lightingCanvas" class="lighting-canvas"></canvas>
                         <div class="position-absolute top-0 end-0 p-2">
@@ -303,7 +335,7 @@
                             </small>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -410,17 +442,17 @@
         </div>
 
         <!-- Recommendation Cards -->
-        <div class="row mt-5">
+        <!-- <div class="row mt-5">
             <div class="col-12">
                 <h3 class="text-warning mb-4">
                     <i class="fas fa-lightbulb me-2"></i>
                     Age-Based Recommendations
                 </h3>
                 <div class="row g-4" id="recommendationCards">
-                    <!-- Recommendation cards will be dynamically generated here -->
+                    Recommendation cards will be dynamically generated here
                 </div>
             </div>
-        </div>
+        </div> -->
     </main>
 
         <!-- Bootstrap JS -->
@@ -433,6 +465,7 @@
         // Initialize the simulator when the page loads
         document.addEventListener('DOMContentLoaded', function() {
             initializeSimulator();
+            // compareValues();
         });
     </script>
 </body>

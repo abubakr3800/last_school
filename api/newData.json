@@ -132,8 +132,8 @@
         "Flicker": [
             {
                 "range": {
-                    "min": 0,
-                    "max": 5,
+                    "min": 1,
+                    "max": 8,
                     "unit": "%"
                 },
                 "rating": "good",
@@ -334,12 +334,12 @@
         },
         "Flicker": {
             "range": [
-                0,
-                10
+                1,
+                8
             ],
             "rating": "good",
             "reason": "Low flicker supports visual comfort and concentration.",
-            "recommendation": "Use low-flicker lighting (<10%).",
+            "recommendation": "Use low-flicker lighting (<10%) OR ( > 1250 ).",
             "unit": "%"
         },
         "Uniformity": {
@@ -427,8 +427,8 @@
         },
         "Flicker": {
             "range": [
-                0,
-                10
+                1,
+                8
             ],
             "rating": "good",
             "reason": "Reduces eye fatigue during long periods of screen use or reading.",

@@ -40,7 +40,7 @@ function getUnit(param) {
     const units = {
         'CCT': 'K',
         'CRI': '',
-        'Flicker': '%',
+        'Flicker': 'HZ',
         'UGR': '',
         'Uniformity': '',
         'Melanopic_EDI': '',
@@ -119,6 +119,7 @@ async function loadApiData() {
         
         // Set slider ranges based on API data for the selected grade
         setSliderRanges();
+        compareValues(); // Compare values after loading data
     } catch (error) {
         console.error('Failed to load API data:', error);
         alert('Failed to load lighting data. Please try again.');
@@ -154,11 +155,11 @@ function setSliderRanges() {
     
     // Flicker: 0% to 100% (full range)
     const flickerSlider = document.getElementById('flickerSlider');
-    flickerSlider.min = 0;
-    flickerSlider.max = 100;
-    flickerSlider.value = 1; // Default low value
-    document.getElementById('flickerValue').textContent = flickerSlider.value;
-    document.getElementById('flickerRange').textContent = `Range: 0 - 100%`;
+    flickerSlider.min = 100;
+    flickerSlider.max = 10000;
+    flickerSlider.value = 1250; // Default low value
+    document.getElementById('flickerValue').textContent = ( flickerSlider.value );
+    document.getElementById('flickerRange').textContent = `Range: 100 - 10000 HZ`;
     
     // UGR (Glare): 0 to 100 (wide range)
     const glareSlider = document.getElementById('glareSlider');
@@ -169,21 +170,21 @@ function setSliderRanges() {
     document.getElementById('glareRange').textContent = `Range: 0 - 100`;
     
     // Uniformity: 0 to 1 (full range)
-    const uniformitySlider = document.getElementById('uniformitySlider');
-    uniformitySlider.min = 0;
-    uniformitySlider.max = 1;
-    uniformitySlider.step = 0.1;
-    uniformitySlider.value = 0.7; // Default good value
-    document.getElementById('uniformityValue').textContent = uniformitySlider.value;
-    document.getElementById('uniformityRange').textContent = `Range: 0 - 1`;
+    // const uniformitySlider = document.getElementById('uniformitySlider');
+    // uniformitySlider.min = 0;
+    // uniformitySlider.max = 1;
+    // uniformitySlider.step = 0.1;
+    // uniformitySlider.value = 0.7; // Default good value
+    // document.getElementById('uniformityValue').textContent = uniformitySlider.value;
+    // document.getElementById('uniformityRange').textContent = `Range: 0 - 1`;
     
     // Melanopic EDI: 0 to 1000 (wide range)
-    const melanopicSlider = document.getElementById('melanopicSlider');
-    melanopicSlider.min = 0;
-    melanopicSlider.max = 1000;
-    melanopicSlider.value = 200; // Default moderate value
-    document.getElementById('melanopicValue').textContent = melanopicSlider.value;
-    document.getElementById('melanopicRange').textContent = `Range: 0 - 1000`;
+    // const melanopicSlider = document.getElementById('melanopicSlider');
+    // melanopicSlider.min = 0;
+    // melanopicSlider.max = 1000;
+    // melanopicSlider.value = 200; // Default moderate value
+    // document.getElementById('melanopicValue').textContent = melanopicSlider.value;
+    // document.getElementById('melanopicRange').textContent = `Range: 0 - 1000`;
     
     // Vertical Illuminance: 0 to 2000 lux (wide range)
     const verticalSlider = document.getElementById('verticalSlider');
@@ -194,12 +195,12 @@ function setSliderRanges() {
     document.getElementById('verticalRange').textContent = `Range: 0 - 2000 lux`;
     
     // Exposure Duration: 0 to 24 hours (full day range)
-    const exposureSlider = document.getElementById('exposureSlider');
-    exposureSlider.min = 0;
-    exposureSlider.max = 24;
-    exposureSlider.value = 8; // Default school day value
-    document.getElementById('exposureValue').textContent = exposureSlider.value;
-    document.getElementById('exposureRange').textContent = `Range: 0 - 24 hours`;
+    // const exposureSlider = document.getElementById('exposureSlider');
+    // exposureSlider.min = 0;
+    // exposureSlider.max = 24;
+    // exposureSlider.value = 8; // Default school day value
+    // document.getElementById('exposureValue').textContent = exposureSlider.value;
+    // document.getElementById('exposureRange').textContent = `Range: 0 - 24 hours`;
     
     // Lux: 0 to 2000 lux (wide range)
     const luxSlider = document.getElementById('luxSlider');
@@ -299,7 +300,8 @@ function initializeCanvas() {
     
     // Use appropriate image based on environment and API data
     const imagePath = getClassroomImagePath(currentImageIndex);
-    classroomImage.src = imagePath;
+    // classroomImage.src = imagePath;
+    classroomImage.src = "assets/ChatGPT Image Aug 3, 2025, 11_32_14 PM.png";
 }
 
 // Function to get appropriate classroom image based on environment
@@ -432,21 +434,21 @@ function applyVisualEffects() {
     // Get current slider values
     const cct = parseInt(document.getElementById('cctSlider')?.value || 6500);
     const cri = parseInt(document.getElementById('criSlider')?.value || 80);
-    const flicker = parseInt(document.getElementById('flickerSlider')?.value || 1);
+    const flicker = (1 / (parseInt(document.getElementById('flickerSlider')?.value || 1))) * 10000; // Convert to percentage
     const glare = parseInt(document.getElementById('glareSlider')?.value || 6);
     
     // Apply canvas-based lighting effects
     processImageWithLighting(cct, cri, glare, flicker);
     
     // Apply flicker animation if needed
-    if (flicker > 30) {
+    if (flicker > 8) {
         canvas.classList.add('flicker');
     } else {
         canvas.classList.remove('flicker');
     }
     
     // Apply blur effect for extreme conditions
-    if (glare > 60 || flicker > 50) {
+    if (glare > 60 || flicker > 8) {
         canvas.classList.add('blurred');
     } else {
         canvas.classList.remove('blurred');
@@ -574,125 +576,22 @@ function compareValues() {
     const currentValues = {
         CCT: parseInt(document.getElementById('cctSlider').value),
         CRI: parseInt(document.getElementById('criSlider').value),
-        Flicker: parseInt(document.getElementById('flickerSlider').value),
+        Flicker: (1 / parseInt(document.getElementById('flickerSlider').value) ) * 10000, // Convert to percentage
         UGR: parseInt(document.getElementById('glareSlider').value),
-        Uniformity: parseFloat(document.getElementById('uniformitySlider').value),
-        Melanopic_EDI: parseInt(document.getElementById('melanopicSlider').value),
+        // Uniformity: parseFloat(document.getElementById('uniformitySlider').value),
+        // Melanopic_EDI: parseInt(document.getElementById('melanopicSlider').value),
         Vertical_Illuminance: parseInt(document.getElementById('verticalSlider').value),
-        Exposure_Duration: parseInt(document.getElementById('exposureSlider').value),
+        // Exposure_Duration: parseInt(document.getElementById('exposureSlider').value),
         Lux: parseInt(document.getElementById('luxSlider').value)
     };
 
-    let comparisonHTML = '<div class="row g-3">';
+    // console.log('Current values:', currentValues);
+    console.log('Current values:', currentValues, 'Grade data:', gradeData);
     
-    // Compare each parameter that exists in the API data
-    for (let param in gradeData) {
-        if (param === 'age_range' || param === 'lighting_data') continue;
-        
-        const currentValue = currentValues[param];
-        const recommendations = gradeData[param];
-        
-        console.log(`Comparing ${param}: Current Value = ${currentValue}, Recommendations =`, recommendations);
 
-        // console.log( gradeData );
-        
-
-        // Skip if recommendations is not an array
-        if (!Array.isArray(recommendations)) {
-            console.warn(`Skipping ${param} - recommendations is not an array:`, recommendations);
-            continue;
-        }
-        
-        comparisonHTML += `
-            <div class="col-md-6 col-lg-4">
-                <div class="card bg-secondary bg-opacity-25 border-0 rounded-3 h-100">
-                    <div class="card-body" style="word-wrap: break-word; overflow-wrap: break-word;">
-                        <h5 class="text-info mb-3">${param}</h5>
-                        <p><strong class="text-warning">Current Value:</strong> ${currentValue} ${getUnit(param)}</p>
-        `;
-
-        let bestMatch = null;
-        let bestRating = 'unknown';
-
-        // Find the best matching recommendation from API data
-        if (Array.isArray(recommendations)) {
-            recommendations.forEach((rec, index) => {
-                const min = rec.range.min;
-                const max = rec.range.max;
-                
-                if (currentValue >= min && currentValue <= max) {
-                    bestMatch = rec;
-                    bestRating = rec.rating;
-                }
-            });
-        } else {
-            console.warn(`Recommendations for ${param} is not an array:`, recommendations);
-        }
-
-        if (bestMatch) {
-            comparisonHTML += `
-                <div class="alert ${bestRating === 'good' ? 'alert-success' : 'alert-danger'} mt-2" style="word-wrap: break-word; overflow-wrap: break-word;">
-                    <strong>Rating:</strong> ${bestRating.toUpperCase()}<br>
-                    <strong>Reason:</strong> ${bestMatch.reason}<br>
-                    <strong>Recommendation:</strong> ${bestMatch.recommendation}<br>
-                    <strong>Recommended Range:</strong> ${bestMatch.range.min} - ${bestMatch.range.max} ${getUnit(param)}
-                </div>
-            `;
-        } else {
-            // Find the closest recommendation range
-            let closestRange = null;
-            let minDistance = Infinity;
-            
-            if (Array.isArray(recommendations)) {
-                recommendations.forEach((rec) => {
-                    const rangeMid = (rec.range.min + rec.range.max) / 2;
-                    const distance = Math.abs(currentValue - rangeMid);
-                    if (distance < minDistance) {
-                        minDistance = distance;
-                        closestRange = rec;
-                    }
-                });
-            }
-            
-            if (closestRange) {
-                comparisonHTML += `
-                    <div class="alert alert-warning mt-2" style="word-wrap: break-word; overflow-wrap: break-word;">
-                        <strong>Rating:</strong> OUTSIDE RECOMMENDED RANGE<br>
-                        <strong>Note:</strong> Your value (${currentValue} ${getUnit(param)}) is outside the recommended range (${closestRange.range.min}-${closestRange.range.max} ${getUnit(param)})<br>
-                        <strong>Closest Recommendation:</strong> ${closestRange.recommendation}
-                    </div>
-                `;
-            } else {
-                comparisonHTML += `
-                    <div class="alert alert-warning mt-2" style="word-wrap: break-word; overflow-wrap: break-word;">
-                        <strong>Rating:</strong> UNKNOWN<br>
-                        <strong>Note:</strong> No specific recommendations available for this parameter.
-                    </div>
-                `;
-            }
-        }
-
-        comparisonHTML += `
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-
-    comparisonHTML += '</div>';
-    
-    const comparisonContent = document.getElementById('comparisonContent');
-    const comparisonResults = document.getElementById('comparisonResults');
-    
-    if (comparisonContent) {
-        comparisonContent.innerHTML = comparisonHTML;
-    }
-    if (comparisonResults) {
-        comparisonResults.style.display = 'block';
-    }
-    
     // Update recommendation cards
     updateRecommendationCards(currentValues, gradeData);
+    // comparisonCards(currentValues, gradeData);
 }
 
 // Function to update recommendation cards based on age comparisons
@@ -732,6 +631,7 @@ function updateRecommendationCards(currentValues, gradeData) {
             for (const level in recommendationLevels) {
                 const levelData = recommendationLevels[level];
                 const environments = levelData.environments || {};
+                console.log(environments);
                 
                 console.log(`Processing level: ${level}`, levelData);
                 
@@ -739,6 +639,10 @@ function updateRecommendationCards(currentValues, gradeData) {
                 for (const environment in environments) {
                     const envData = environments[environment];
                     
+                    // if( envData.hasOwnKey() != getCookie("selectedEnvironment") ) continue; // Skip if no data for this environment
+
+                    if (environment !== selectedEnvironment) continue; // Only process selected environment
+
                     console.log(`Processing environment: ${environment}`, envData);
                     
                     // Calculate overall recommendation score for this environment
@@ -753,11 +657,18 @@ function updateRecommendationCards(currentValues, gradeData) {
                         const currentValue = currentValues[param];
                         
                         console.log(`Checking param: ${param}, current value: ${currentValue}`, paramData);
-                        
                         if (currentValue !== undefined && paramData.range) {
+                            param == "Flicker" ? console.log(`Flicker value: ${currentValue}`) : null;
                             const { min, max } = paramData.range;
+                            console.log(`Parameter ${param} range: ${min} - ${max}`, paramData);
                             
                             if (currentValue >= min && currentValue <= max) {
+                                console.log(currentValue);
+                                // if (param == "Flicker") {
+                                //     console.log(`Converting Flicker value from ${currentValue} to percentage`);
+                                //     // min = min * 10000; // Convert to percentage
+                                //     // max = max * 10000; // Convert to percentage
+                                // }
                                 totalScore += 1;
                                 recommendations.push({
                                     param: param,
@@ -769,7 +680,7 @@ function updateRecommendationCards(currentValues, gradeData) {
                                 recommendations.push({
                                     param: param,
                                     status: 'Not Recommended',
-                                    reason: `Value ${currentValue} ${getUnit(param)} is outside recommended range (${min}-${max} ${getUnit(param)})`,
+                                    reason: `Value ${currentValue} ${getUnit(param)} is outside recommended range (${ param == "Flicker" ? ( 1 / max) * 10000 : min}-${ param == "Flicker" ? ( 1 /min) * 10000 : max} ${getUnit(param)})`,
                                     recommendation: paramData.recommendation
                                 });
                             }
@@ -798,7 +709,8 @@ function updateRecommendationCards(currentValues, gradeData) {
                     
                     // Create recommendation card
                     recommendationHTML += `
-                        <div class="col-lg-6 col-xl-4 mb-4">
+                        <!--<div class="col-lg-12 col-xl-4 mb-4">-->
+                        <div class="col-12">
                             <div class="card bg-secondary bg-opacity-25 border-0 rounded-4 h-100">
                                 <div class="card-header bg-${statusClass} bg-opacity-25 border-0">
                                     <div class="d-flex justify-content-between align-items-center">
@@ -915,12 +827,12 @@ function initializeSimulator() {
                         const currentValues = {
                             CCT: parseInt(document.getElementById('cctSlider').value),
                             CRI: parseInt(document.getElementById('criSlider').value),
-                            Flicker: parseInt(document.getElementById('flickerSlider').value),
+                            Flicker: (1 / parseInt(document.getElementById('flickerSlider').value)) * 10000, // Convert to percentage
                             UGR: parseInt(document.getElementById('glareSlider').value),
-                            Uniformity: parseFloat(document.getElementById('uniformitySlider').value),
-                            Melanopic_EDI: parseInt(document.getElementById('melanopicSlider').value),
+                            // Uniformity: parseFloat(document.getElementById('uniformitySlider').value),
+                            // Melanopic_EDI: parseInt(document.getElementById('melanopicSlider').value),
                             Vertical_Illuminance: parseInt(document.getElementById('verticalSlider').value),
-                            Exposure_Duration: parseInt(document.getElementById('exposureSlider').value),
+                            // Exposure_Duration: parseInt(document.getElementById('exposureSlider').value),
                             Lux: parseInt(document.getElementById('luxSlider').value)
                         };
                         updateRecommendationCards(currentValues, apiData[selectedGrade]);
@@ -934,6 +846,6 @@ function initializeSimulator() {
 // Export functions for use in HTML
 window.initializeSimulator = initializeSimulator;
 window.compareValues = compareValues;
-window.applyVisualEffects = applyVisualEffects;
-window.cycleToNextImage = cycleToNextImage;
-window.cycleToPreviousImage = cycleToPreviousImage; 
+// window.applyVisualEffects = applyVisualEffects;
+// window.cycleToNextImage = cycleToNextImage;
+// window.cycleToPreviousImage = cycleToPreviousImage; 
